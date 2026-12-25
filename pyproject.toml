@@ -1,0 +1,17 @@
+[project]
+name = "voiceledger"
+version = "1.0.0"
+description = "Scientific paper voice preservation & LaTeX fact-ledger guard for AI agents (Claude Code, Codex, Cursor, Gemini CLI, MCP): eliminate LLM-report slop, match arXiv stylometry, and lock every citation, number & symbol"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Sunrich-HT" }]
+keywords = ["voiceledger", "scientific-writing", "academic-writing", "humanizer", "stylometry", "latex", "arxiv", "agent-skill", "claude-code", "codex", "cursor", "gemini-cli", "mcp-server", "fact-checking"]
+
+[project.urls]
+Homepage = "https://github.com/Sunrich-HT/VoiceLedger"
+Repository = "https://github.com/Sunrich-HT/VoiceLedger.git"
+Issues = "https://github.com/Sunrich-HT/VoiceLedger/issues"
+
+[tool.ruff]
+line-length = 120

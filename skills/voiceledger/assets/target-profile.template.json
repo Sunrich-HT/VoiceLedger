@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "profile_kind": "target",
+  "name": "venue-section-and-selection-rule",
+  "corpus": {
+    "document_count": 0,
+    "languages": {},
+    "sources": []
+  },
+  "features": {},
+  "limitations": []
+}

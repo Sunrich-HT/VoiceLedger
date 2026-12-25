@@ -1,0 +1,28 @@
+{
+  "signals": [
+    {
+      "id": "synthetic-calibrated-fixture",
+      "value": 0.42,
+      "score_type": "calibrated_probability",
+      "weight": 1.0,
+      "applicable": true,
+      "calibration": {
+        "dataset": "synthetic-demo-only",
+        "method": "fixture",
+        "language": "en",
+        "domain": "demo",
+        "evaluated_at": "2026-08-18"
+      },
+      "notes": "Schema demonstration only; not a real detector result."
+    },
+    {
+      "id": "synthetic-raw-fixture",
+      "value": 0.91,
+      "score_type": "raw_score",
+      "weight": 1.0,
+      "applicable": true,
+      "calibration": null,
+      "notes": "Excluded from fusion because it is a raw score."
+    }
+  ]
+}

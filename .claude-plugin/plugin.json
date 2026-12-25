@@ -1,0 +1,22 @@
+{
+  "name": "voiceledger",
+  "version": "1.0.0",
+  "description": "Preserve your personal scientific writing voice and deterministically lock every citation, number, and symbol during AI revision.",
+  "author": {
+    "name": "Sunrich-HT",
+    "url": "https://github.com/Sunrich-HT"
+  },
+  "repository": "https://github.com/Sunrich-HT/VoiceLedger",
+  "license": "MIT",
+  "skills": [
+    "./skills/voiceledger"
+  ],
+  "mcpServers": {
+    "voiceledger": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/skills/voiceledger/scripts/authorship_mcp.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: "VoiceLedger"
+  short_description: "Preserve personal scientific writing voice and lock citations, numbers, and symbols"
+  brand_color: "#4F8A7E"
+  default_prompt: "Use $voiceledger to diagnose this LaTeX/Markdown paper against my author profile and verify zero fact or citation drift."

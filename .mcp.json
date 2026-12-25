@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "voiceledger": {
+      "command": "python3",
+      "args": ["./skills/voiceledger/scripts/authorship_mcp.py"]
+    }
+  }
+}

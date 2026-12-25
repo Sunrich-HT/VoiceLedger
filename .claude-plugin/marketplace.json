@@ -1,0 +1,15 @@
+{
+  "name": "voiceledger-marketplace",
+  "owner": {
+    "name": "Sunrich-HT",
+    "url": "https://github.com/Sunrich-HT"
+  },
+  "plugins": [
+    {
+      "name": "voiceledger",
+      "source": "./",
+      "description": "Preserve personal scientific writing voice (Cosine Delta), audit post-2022 LLM-excess vocabulary, and deterministically lock citations, numbers, and symbols during LaTeX/Markdown revision.",
+      "version": "1.0.0"
+    }
+  ]
+}

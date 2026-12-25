@@ -1,0 +1,47 @@
+name: "VoiceLedger Guard"
+description: "Audit scientific manuscript drafts and revisions for author-voice drift, post-2022 excess style words, and deterministic fact-ledger preservation."
+author: "Sunrich-HT"
+branding:
+  icon: "lock"
+  color: "green"
+
+inputs:
+  draft:
+    description: "Path to draft .tex, .md, or .txt file to analyze"
+    required: true
+  before_draft:
+    description: "Optional baseline file to verify 100% citation, number, and identifier preservation"
+    required: false
+  author_profile:
+    description: "Optional path to author-profile.json"
+    required: false
+  target_profile:
+    description: "Optional path to target-profile.json"
+    required: false
+  max_expansion:
+    description: "Maximum allowed prose expansion ratio during revision"
+    required: false
+    default: "0.10"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run 4-Space Draft Diagnosis
+      shell: bash
+      run: |
+        ARGS=()
+        if [ -n "${{ inputs.author_profile }}" ]; then ARGS+=(--author-profile "${{ inputs.author_profile }}"); fi
+        if [ -n "${{ inputs.target_profile }}" ]; then ARGS+=(--target-profile "${{ inputs.target_profile }}"); fi
+        python3 "${{ github.action_path }}/skills/voiceledger/scripts/analyze.py" \
+          "${{ inputs.draft }}" "${ARGS[@]}" --markdown voiceledger-report.md --json voiceledger-report.json
+        cat voiceledger-report.md >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Verify Fact-Ledger & Voice Preservation
+      if: ${{ inputs.before_draft != '' }}
+      shell: bash
+      run: |
+        ARGS=(--before "${{ inputs.before_draft }}" --after "${{ inputs.draft }}" --max-expansion "${{ inputs.max_expansion }}")
+        if [ -n "${{ inputs.author_profile }}" ]; then ARGS+=(--author-profile "${{ inputs.author_profile }}"); fi
+        python3 "${{ github.action_path }}/skills/voiceledger/scripts/verify_revision.py" \
+          "${ARGS[@]}" --markdown fact-ledger-audit.md
+        cat fact-ledger-audit.md >> "$GITHUB_STEP_SUMMARY"

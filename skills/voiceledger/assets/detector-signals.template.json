@@ -1,0 +1,13 @@
+{
+  "signals": [
+    {
+      "id": "example-detector-v1",
+      "value": 0.5,
+      "score_type": "raw_score",
+      "weight": 1.0,
+      "applicable": false,
+      "calibration": null,
+      "notes": "Replace with a real adapter output. Raw scores are not fused."
+    }
+  ]
+}

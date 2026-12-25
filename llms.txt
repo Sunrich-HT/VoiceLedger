@@ -1,0 +1,19 @@
+# VoiceLedger
+
+> Scientific paper voice preservation and LaTeX fact-ledger guard for AI agents: eliminate LLM-report slop, match your personal arXiv stylometry (Eder Cosine Delta), and deterministically lock every citation, number, and symbol during AI revision.
+
+- Repository: https://github.com/Sunrich-HT/VoiceLedger
+- Runtime: Python 3.10+ standard library only (zero external dependencies, 100% local privacy)
+- Supported Agents: Claude Code, OpenAI Codex, Cursor, Gemini CLI, Antigravity, Windsurf, GitHub Copilot, Cline, Roo Code, GitHub Actions, and any MCP client.
+
+## Install
+- Universal Agent Skill: `npx skills add Sunrich-HT/VoiceLedger`
+- Claude Code Plugin Marketplace: `/plugin marketplace add Sunrich-HT/VoiceLedger`
+- Stdio MCP Server: `python3 skills/voiceledger/scripts/authorship_mcp.py`
+- GitHub Action: `uses: Sunrich-HT/VoiceLedger@main`
+
+## Core Capabilities
+- `import_arxiv.py`: Build personal author or target-venue profiles directly from arXiv LaTeX e-print `.tar.gz` sources in 30 seconds.
+- `analyze.py`: Diagnose LaTeX/Markdown manuscripts across 4 orthogonal spaces (Author Cosine Delta + LODO self-consistency, Target Venue Mechanics, Kobak post-2022 excess academic style lexicon, Submission red-line placeholders).
+- `verify_revision.py`: Hard compiler-style diff gate exiting non-zero if a prose edit drops any `\cite{}`, alters any number, loses any technical symbol, over-hedges claims, or injects AI puffery.
+- `voice_card.py`: Export a standalone HTML/SVG Scientific Voice Fingerprint Card.
